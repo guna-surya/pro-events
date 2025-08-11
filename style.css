@@ -1,0 +1,137 @@
+/* Reset */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html,body { height: 100%; font-family: Arial, Helvetica, sans-serif; }
+
+/* NAVBAR (fixed) */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 36px;
+  background: rgba(0,0,0,0.65);
+  z-index: 50;
+}
+.logo { color: #fff; font-weight: 700; font-size: 1.2rem; }
+.nav-links { list-style: none; display:flex; gap:20px; align-items:center; }
+.nav-links a { color:#fff; text-decoration:none; font-weight:500; }
+
+/* HERO (full screen) */
+.hero {
+  position: relative;
+  height: 100vh; /* DO NOT change - keeps full-screen */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding-top: 60px; /* avoids navbar overlap visually */
+}
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* keeps background size behavior unchanged */
+  z-index: -1;
+}
+.hero-content {
+  text-align: center;
+  color: white;
+  padding: 0 20px;
+}
+
+/* Heading: smooth orange -> yellow gradient (no glow) */
+.hero-content h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  background: linear-gradient(180deg, orange, yellow);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: background 0.8s ease; /* smoothness if changed/hovered */
+}
+
+/* Tagline in yellow */
+.hero-content p {
+  color: yellow;
+  font-size: 1.25rem;
+  margin-top: 12px;
+}
+
+/* Plan button */
+.plan-btn {
+  margin-top: 22px;
+  padding: 10px 20px;
+  background: orange;
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.plan-btn:hover { background: darkorange; }
+
+/* POPUP overlay and box */
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: none; /* shown via JS */
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+.popup-box {
+  background: #fff;
+  width: 360px;
+  max-width: 92%;
+  border-radius: 10px;
+  padding: 18px;
+  text-align: center;
+}
+
+/* Steps inside popup */
+.popup-step h2 { margin-bottom: 12px; font-size: 1.2rem; color: #222; }
+.popup-step input {
+  width: 92%;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+/* Buttons */
+.popup-actions { display:flex; gap:10px; justify-content: center; margin-top: 12px; }
+.btn { padding: 9px 14px; border-radius: 6px; cursor: pointer; border: 0; }
+.btn.primary { background: orange; color: #fff; }
+.btn.skip { background: #6c757d; color: #fff; }
+
+/* Event grid/cards */
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 8px;
+}
+.event-card {
+  background: #f3f3f3;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  user-select: none;
+  font-weight: 600;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.event-card:hover {
+  transform: translateY(-4px);
+  background: #ffe9d1;
+}
+
+/* Small screens */
+@media (max-width:480px) {
+  .hero-content h1 { font-size: 2rem; }
+  .hero-content p { font-size: 1rem; }
+  .popup-box { width: 92%; padding: 14px; }
+}
